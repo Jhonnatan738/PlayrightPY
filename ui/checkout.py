@@ -1,0 +1,8 @@
+FIRSTNAMEINPUT = 'input[id="first-name"]'
+LASTNAMEINPUT = 'input[id="last-name"]'
+POSTALCODEINPUT = 'input[id="postal-code"]'
+CONTINUEBUTTON = 'input[id="continue"]'
+FINISHBUTTON = 'button[id="finish"]'
+ITEM_NAME = 'div[data-test="inventory-item-name"]'
+SUBTOTAL = 'div[data-test="subtotal-label"]'
+COMPLETE_HEADER = 'h2[data-test="complete-header"]'

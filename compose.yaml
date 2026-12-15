@@ -1,0 +1,15 @@
+services:
+  pruebas:
+    build:
+      context: .
+      network: host
+    image: playwright-screenplay-suite
+    volumes:
+      - .:/app
+    networks:
+      - red
+
+networks:
+  red:
+    driver_opts:
+      com.docker.network.driver.mtu: 1280
