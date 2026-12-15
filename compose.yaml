@@ -1,8 +1,6 @@
 services:
   pruebas:
-    build:
-      context: .
-      network: host
+    build: .
     image: playwright-screenplay-suite
     volumes:
       - .:/app
