@@ -1,5 +1,6 @@
-import allure
 from playwright.sync_api import Page
+from utils.report import Reporte
+
 
 class BrowseTheWeb:
     def __init__(self, page: Page):
@@ -7,11 +8,8 @@ class BrowseTheWeb:
 
     def take_screenshot(self, name: str):
         imagen_en_bytes = self.page.screenshot()
-        allure.attach(
-            imagen_en_bytes, 
-            name=name, 
-            attachment_type=allure.attachment_type.PNG
-        )
+        Reporte.adjuntar_captura(name, imagen_en_bytes)
+
 
 class Actor:
     def __init__(self, name: str):
@@ -28,3 +26,12 @@ class Actor:
     def attempts_to(self, *tasks):
         for task in tasks:
             task.perform_as(self)
+
+    def asks_for(self, question):
+        return question.answered_by(self)
+
+    def should_see_that(self, question, expected):
+        with Reporte.paso(f"{self.name} verifica que {question.description} sea '{expected}'"):
+            actual = self.asks_for(question)
+            self.ability_to(BrowseTheWeb).take_screenshot(f"verificacion {question.description}")
+            assert actual == expected, f"Se esperaba '{expected}' en {question.description} pero se obtuvo '{actual}'"

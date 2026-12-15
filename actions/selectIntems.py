@@ -1,4 +1,4 @@
-import allure
+from utils.report import Reporte
 from utils.core import BrowseTheWeb, Actor
 from utils.dictionary import diccionarioSteps
 
@@ -11,7 +11,7 @@ class darClick:
         return darClick(campo_seleccionar)
 
     def perform_as(self, actor: Actor):
-        with allure.step(f"El actor dara click '{diccionarioSteps.personalizar_step(self.campo_seleccionar)}'"):
+        with Reporte.paso(f"El actor dara click '{diccionarioSteps.personalizar_step(self.campo_seleccionar)}'"):
             browser = actor.ability_to(BrowseTheWeb)
             page = browser.page
             page.click(self.campo_seleccionar)

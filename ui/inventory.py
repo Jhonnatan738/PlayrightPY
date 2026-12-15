@@ -1,0 +1,6 @@
+TITLE = 'span[data-test="title"]'
+INVENTORY_ITEM = 'div[data-test="inventory-item"]'
+CART_BADGE = 'span[data-test="shopping-cart-badge"]'
+CART_LINK = 'a[data-test="shopping-cart-link"]'
+BACKPACK_ADD = 'button[id="add-to-cart-sauce-labs-backpack"]'
+BIKE_LIGHT_ADD = 'button[id="add-to-cart-sauce-labs-bike-light"]'
