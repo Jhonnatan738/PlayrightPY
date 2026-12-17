@@ -10,7 +10,7 @@
 
 ## Sobre el Proyecto
 
-Este repositorio alberga un **framework de automatización avanzado e independiente**, diseñado bajo los más altos estándares de la ingeniería de software (*Clean Architecture*). En lugar del Page Object Model tradicional, este ecosistema ha sido estructurado pieza a pieza utilizando el patrón **Screenplay**, logrando pruebas modulares, altamente reutilizables y desacopladas de la interfaz técnica.
+Este repositorio alberga un **framework de automatización avanzado e independiente**, diseñado bajo los más altos estándares de la ingeniería de software (*Clean Architecture*). En lugar del Page Object Model tradicional, este ecosistema ha sido estructurado pieza a pieza utilizando el patrón **Screenplay**, logrando pruebas modulares, altamente reutilizables y desacopladas de la interfaz técnica, implementado con un conjunto de reglas que permiten el selfHealing de la prueba, ahorrando tiempos de mantenimiento e incrementando la confiabilidad de las pruebas.
 
 ## Tech Stack
 
@@ -42,9 +42,6 @@ La arquitectura rompe con el acoplamiento clásico del POM, organizando la suite
 - ✅ **Gestión Aislada de Entornos:** Configuración robusta para prevenir la colisión de contextos virtuales en Python.
 
 ## Reportería & Evidencias con pytest-html
-
-> [!IMPORTANT]
-> **Documentación Viva:** Gracias al patrón Screenplay combinado con el registro de pasos del framework, los reportes técnicos se transforman automáticamente en documentación legible para perfiles de negocio (Product Owners / QAs Manuales).
 
 * **Pasos Detallados:** Cada tarea, interacción y verificación del actor se desglosa cronológicamente y de forma anidada, con su estado y duración.
 * **Evidencia Visual Interactiva:** El framework adjunta capturas de pantalla (`.png`) automáticas en puntos clave del flujo del actor.
@@ -97,23 +94,6 @@ docker compose build
 
 3. **Ver el reporte:** abrir `reports/reporte.html` en el navegador.
 
-## Estructura del Proyecto
-
-```
-PlayrightPY/
-├── actions/      Interacciones atómicas (ingresar texto, dar click, abrir página)
-├── tasks/        Tareas de negocio (iniciar sesión, agregar productos, checkout)
-├── questions/    Preguntas que el actor responde para las aserciones
-├── ui/           Selectores de cada pantalla
-├── utils/        Actor, habilidades, registro de pasos del reporte y diccionario de pasos
-├── .github/      Pipeline de GitHub Actions
-├── conftest.py   Integración del registro de pasos con pytest-html
-├── main.py       Escenario: compra de dos productos en saucedemo.com
-├── pytest.ini
-├── compose.yaml
-├── requirements.txt
-└── Dockerfile
-```
 
 ## Integración Continua (GitHub Actions)
 

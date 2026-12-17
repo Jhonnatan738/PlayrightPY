@@ -38,7 +38,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: reporte-pruebas
-          path: reports/reporte.html
+          path: |
+            reports/reporte.html
+            reports/self-healing.json
           if-no-files-found: warn
           retention-days: 30
 
@@ -61,6 +63,8 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: reporte-pruebas-docker
-          path: reports/reporte.html
+          path: |
+            reports/reporte.html
+            reports/self-healing.json
           if-no-files-found: warn
           retention-days: 30

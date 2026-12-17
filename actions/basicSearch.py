@@ -15,6 +15,5 @@ class IngresarTexto:
     def perform_as(self, actor: Actor):
         with Reporte.paso(f"El actor ingresara el valor correspondiente en el campo '{diccionarioSteps.personalizar_step(self.campo_ingresar)}'"):
             browser = actor.ability_to(BrowseTheWeb)
-            page = browser.page
-            page.fill(self.campo_ingresar, self.termino_busqueda)
+            browser.localizar(self.campo_ingresar).fill(self.termino_busqueda)
             browser.take_screenshot("ingreso completado")

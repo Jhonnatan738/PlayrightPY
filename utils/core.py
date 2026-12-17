@@ -1,10 +1,16 @@
-from playwright.sync_api import Page
+from playwright.sync_api import Locator, Page
 from utils.report import Reporte
+from utils.self_healing import SelfHealingEngine, motor_global
 
 
 class BrowseTheWeb:
-    def __init__(self, page: Page):
+    def __init__(self, page: Page, healing: SelfHealingEngine | None = None):
         self.page = page
+        self.healing = healing or motor_global()
+
+    def localizar(self, selector: str, multiple: bool = False) -> Locator:
+        """Locator del selector; si el selector se rompio, lo repara con el motor de reglas."""
+        return self.healing.localizar(self.page, selector, multiple)
 
     def take_screenshot(self, name: str):
         imagen_en_bytes = self.page.screenshot()

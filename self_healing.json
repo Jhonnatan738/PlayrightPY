@@ -1,0 +1,21 @@
+{
+  "habilitado": true,
+  "timeout_primario_ms": 5000,
+  "confianza_minima": 0.6,
+  "confianza_alta": 0.9,
+  "umbral_similitud": 0.65,
+  "margen_ambiguedad": 0.05,
+  "persistir": true,
+  "directorio": ".self-healing",
+  "reporte_json": "reports/self-healing.json",
+  "reglas": {
+    "cache": true,
+    "huella": true,
+    "intercambio_atributo": true,
+    "variante_nombre": true,
+    "relajar_etiqueta": true,
+    "coincidencia_parcial": true,
+    "texto": true,
+    "similitud": true
+  }
+}

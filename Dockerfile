@@ -15,4 +15,4 @@ RUN pip install --no-cache-dir -r requirements.txt \
 
 COPY . .
 
-CMD ["sh", "-c", "pytest -p no:cacheprovider; estado=$?; chown -R $(stat -c '%u:%g' /app) /app/reports 2>/dev/null; exit $estado"]
+CMD ["sh", "-c", "pytest -p no:cacheprovider; estado=$?; chown -R $(stat -c '%u:%g' /app) /app/reports /app/.self-healing 2>/dev/null; exit $estado"]

@@ -1,0 +1,146 @@
+{
+  "a[data-test=\"shopping-cart-link\"]": {
+    "aria-label": "Cart, 2 items",
+    "class": "shopping_cart_link",
+    "data-test": "shopping-cart-link",
+    "role": "button",
+    "tag": "a",
+    "text": "2"
+  },
+  "button[id=\"add-to-cart-sauce-labs-backpack\"]": {
+    "class": "btn btn_primary btn_small btn_inventory",
+    "data-test": "add-to-cart-sauce-labs-backpack",
+    "id": "add-to-cart-sauce-labs-backpack",
+    "name": "add-to-cart-sauce-labs-backpack",
+    "tag": "button",
+    "text": "Add to cart"
+  },
+  "button[id=\"add-to-cart-sauce-labs-bike-light\"]": {
+    "class": "btn btn_primary btn_small btn_inventory",
+    "data-test": "add-to-cart-sauce-labs-bike-light",
+    "id": "add-to-cart-sauce-labs-bike-light",
+    "name": "add-to-cart-sauce-labs-bike-light",
+    "tag": "button",
+    "text": "Add to cart"
+  },
+  "button[id=\"checkout\"]": {
+    "class": "btn btn_action btn_medium checkout_button",
+    "data-test": "checkout",
+    "id": "checkout",
+    "name": "checkout",
+    "tag": "button",
+    "text": "Checkout"
+  },
+  "button[id=\"finish\"]": {
+    "class": "btn btn_action btn_medium cart_button",
+    "data-test": "finish",
+    "id": "finish",
+    "name": "finish",
+    "tag": "button",
+    "text": "Finish"
+  },
+  "div[data-test=\"inventory-item\"]": {
+    "class": "cart_item",
+    "data-test": "inventory-item",
+    "tag": "div",
+    "text": "1 Sauce Labs Backpack carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with une"
+  },
+  "div[data-test=\"inventory-item-name\"]": {
+    "class": "inventory_item_name",
+    "data-test": "inventory-item-name",
+    "tag": "div",
+    "text": "Sauce Labs Backpack"
+  },
+  "div[data-test=\"subtotal-label\"]": {
+    "class": "summary_subtotal_label",
+    "data-test": "subtotal-label",
+    "tag": "div",
+    "text": "Item total: $39.98"
+  },
+  "h2[data-test=\"complete-header\"]": {
+    "class": "complete-header",
+    "data-test": "complete-header",
+    "tag": "h2",
+    "text": "Thank you for your order!"
+  },
+  "input[id=\"continue\"]": {
+    "class": "submit-button btn btn_primary cart_button btn_action",
+    "data-test": "continue",
+    "id": "continue",
+    "name": "continue",
+    "tag": "input",
+    "type": "submit",
+    "value": "Continue"
+  },
+  "input[id=\"first-name\"]": {
+    "aria-label": "First Name",
+    "class": "input_error form_input",
+    "data-test": "firstName",
+    "id": "first-name",
+    "name": "firstName",
+    "placeholder": "First Name",
+    "tag": "input",
+    "type": "text"
+  },
+  "input[id=\"last-name\"]": {
+    "aria-label": "Last Name",
+    "class": "input_error form_input",
+    "data-test": "lastName",
+    "id": "last-name",
+    "name": "lastName",
+    "placeholder": "Last Name",
+    "tag": "input",
+    "type": "text"
+  },
+  "input[id=\"login-button\"]": {
+    "class": "submit-button btn_action",
+    "data-test": "login-button",
+    "id": "login-button",
+    "name": "login-button",
+    "tag": "input",
+    "type": "submit",
+    "value": "Login"
+  },
+  "input[id=\"password\"]": {
+    "aria-label": "Password",
+    "class": "input_error form_input",
+    "data-test": "password",
+    "id": "password",
+    "name": "password",
+    "placeholder": "Password",
+    "tag": "input",
+    "type": "password"
+  },
+  "input[id=\"postal-code\"]": {
+    "aria-label": "Zip/Postal Code",
+    "class": "input_error form_input",
+    "data-test": "postalCode",
+    "id": "postal-code",
+    "name": "postalCode",
+    "placeholder": "Zip/Postal Code",
+    "tag": "input",
+    "type": "text"
+  },
+  "input[id=\"user-name\"]": {
+    "aria-label": "Username",
+    "class": "input_error form_input",
+    "data-test": "username",
+    "id": "user-name",
+    "name": "user-name",
+    "placeholder": "Username",
+    "tag": "input",
+    "type": "text"
+  },
+  "span[data-test=\"shopping-cart-badge\"]": {
+    "class": "shopping_cart_badge",
+    "data-test": "shopping-cart-badge",
+    "tag": "span",
+    "text": "2"
+  },
+  "span[data-test=\"title\"]": {
+    "class": "title",
+    "data-test": "title",
+    "tag": "span",
+    "text": "Products"
+  }
+}
