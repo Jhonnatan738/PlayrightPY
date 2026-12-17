@@ -12,7 +12,7 @@ class TextoDelElemento:
         return TextoDelElemento(selector)
 
     def answered_by(self, actor: Actor):
-        return actor.ability_to(BrowseTheWeb).page.locator(self.selector).inner_text().strip()
+        return actor.ability_to(BrowseTheWeb).localizar(self.selector).inner_text().strip()
 
 
 class TextosDeLosElementos:
@@ -25,7 +25,7 @@ class TextosDeLosElementos:
         return TextosDeLosElementos(selector)
 
     def answered_by(self, actor: Actor):
-        textos = actor.ability_to(BrowseTheWeb).page.locator(self.selector).all_inner_texts()
+        textos = actor.ability_to(BrowseTheWeb).localizar(self.selector, multiple=True).all_inner_texts()
         return [texto.strip() for texto in textos]
 
 
@@ -39,4 +39,4 @@ class CantidadDeElementos:
         return CantidadDeElementos(selector)
 
     def answered_by(self, actor: Actor):
-        return actor.ability_to(BrowseTheWeb).page.locator(self.selector).count()
+        return actor.ability_to(BrowseTheWeb).localizar(self.selector, multiple=True).count()

@@ -13,8 +13,7 @@ class darClick:
     def perform_as(self, actor: Actor):
         with Reporte.paso(f"El actor dara click '{diccionarioSteps.personalizar_step(self.campo_seleccionar)}'"):
             browser = actor.ability_to(BrowseTheWeb)
-            page = browser.page
-            page.click(self.campo_seleccionar)
+            browser.localizar(self.campo_seleccionar).click()
             browser.take_screenshot("click exitoso")
         
 

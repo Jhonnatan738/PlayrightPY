@@ -1,6 +1,29 @@
 import pytest
 import pytest_html
 from utils.report import Reporte
+from utils.self_healing import motor_global
+
+
+def pytest_configure(config):
+    motor = motor_global()
+    motor.observadores.append(Reporte.registrar_reparacion)
+    motor.observadores_fallo.append(Reporte.registrar_no_reparado)
+
+
+def pytest_sessionfinish(session, exitstatus):
+    motor_global().finalizar()
+
+
+def pytest_terminal_summary(terminalreporter):
+    motor = motor_global()
+    if not (motor.eventos or motor.fallidos):
+        return
+    terminalreporter.section("self-healing")
+    for sugerencia in motor.sugerencias():
+        terminalreporter.write_line(f"REPARADO   {sugerencia}")
+    for fallo in motor.fallidos:
+        terminalreporter.write_line(f"NO REPARADO '{fallo['selector']}' en {fallo['url']}")
+    terminalreporter.write_line(f"Detalle: {motor.config.ruta_reporte}")
 
 
 def pytest_html_report_title(report):

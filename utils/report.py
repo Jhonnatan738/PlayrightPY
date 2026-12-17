@@ -39,6 +39,22 @@ class Reporte:
             cls.pila.pop()
 
     @classmethod
+    def registrar_reparacion(cls, evento):
+        """Agrega al paso actual un sub-paso que documenta un localizador reparado."""
+        nota = Paso(
+            f"Self-healing ({evento.regla}, confianza {evento.confianza:.0%}): "
+            f"'{evento.selector_original}' -> '{evento.selector_reparado}'"
+        )
+        nota.estado = "healed"
+        cls.pila[-1].hijos.append(nota)
+
+    @classmethod
+    def registrar_no_reparado(cls, selector: str, url: str):
+        nota = Paso(f"Self-healing: ninguna regla reparo '{selector}' en {url}")
+        nota.estado = "failed"
+        cls.pila[-1].hijos.append(nota)
+
+    @classmethod
     def adjuntar_captura(cls, nombre: str, imagen: bytes):
         cls.pila[-1].capturas.append((nombre, base64.b64encode(imagen).decode("ascii")))
 
@@ -50,7 +66,7 @@ class Reporte:
 
     @classmethod
     def _render(cls, paso: Paso, numero: int) -> str:
-        icono = "✔" if paso.estado == "passed" else "✘"
+        icono = {"passed": "✔", "healed": "⚕"}.get(paso.estado, "✘")
         hijos = "".join(cls._render(hijo, i) for i, hijo in enumerate(paso.hijos, 1))
         capturas = cls._render_capturas(paso.capturas)
         return (
@@ -78,6 +94,8 @@ ESTILOS = """
 .paso summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .paso.passed > summary .icono { color: #2e7d32; }
 .paso.failed > summary .icono { color: #c62828; }
+.paso.healed { border-left-color: #ef6c00; }
+.paso.healed > summary { color: #e65100; }
 .paso .duracion { color: #777; font-weight: 400; margin-left: 8px; }
 .paso figure { margin: 6px 0 10px; }
 .paso figcaption { color: #555; font-size: 12px; margin-bottom: 4px; }
